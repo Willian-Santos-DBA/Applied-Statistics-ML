@@ -1,0 +1,46 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# a) Carregando os dados de estatísticas
+df_estatisticas = pd.read_csv('/content/campeonato-brasileiro-estatisticas-full.csv')
+
+colunas_porcentagem = ['posse_de_bola', 'precisao_passes']
+for col in colunas_porcentagem:
+    df_estatisticas[col] = pd.to_numeric(df_estatisticas[col].astype(str).str.replace('%', ''), errors='coerce')
+
+print("=== RESOLUÇÃO DA ATIVIDADE ===\n")
+
+# b) Verificando os tipos de dados disponíveis
+print("1. TIPOS DE DADOS DISPONÍVEIS:")
+print("-" * 30)
+print(df_estatisticas.dtypes)
+print("\n")
+
+# c.1) Analisando a quantidade de amostras e de variáveis
+amostras, variaveis = df_estatisticas.shape
+print("2. DIMENSÕES DO DATASET:")
+print("-" * 30)
+print(f"Amostras (linhas): {amostras}")
+print(f"Variáveis (colunas): {variaveis}\n")
+
+# c.2) Calculando as medidas de tendência central
+print("3. MEDIDAS DE TENDÊNCIA CENTRAL (Apenas Variáveis Numéricas):")
+print("-" * 30)
+colunas_numericas = df_estatisticas.select_dtypes(include=['int64', 'float64']).columns
+
+print("MÉDIA:\n", df_estatisticas[colunas_numericas].mean().round(2))
+print("\nMEDIANA:\n", df_estatisticas[colunas_numericas].median())
+print("\nMODA:\n", df_estatisticas[colunas_numericas].mode().iloc[0])
+print("\n")
+
+# c.3) Verificando se existe correlação entre as variáveis
+print("4. CORRELAÇÃO ENTRE AS VARIÁVEIS:")
+print("-" * 30)
+correlacao = df_estatisticas[colunas_numericas].corr()
+
+# Gráfico de Calor (Heatmap)
+plt.figure(figsize=(12, 8))
+sns.heatmap(correlacao, annot=True, cmap='viridis', fmt=".2f", linewidths=0.5)
+plt.title('Mapa de Calor - Estatísticas do Brasileirão')
+plt.show()

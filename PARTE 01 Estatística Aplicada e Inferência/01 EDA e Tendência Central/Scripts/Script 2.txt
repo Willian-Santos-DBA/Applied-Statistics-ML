@@ -1,0 +1,17 @@
+# GRÁFICO DE DISPERSÃO (Focando em duas variáveis fortes)
+# =================================================================
+
+plt.figure(figsize=(10, 6))
+
+sns.regplot(
+    x='passes',
+    y='chutes',
+    data=df_estatisticas,
+    scatter_kws={'alpha':0.3, 'color':'blue'}, # Pontinhos azuis meio transparentes
+    line_kws={'color':'red'} # Linha de tendência vermelha
+)
+
+plt.title('Gráfico de Dispersão: Relação entre Passes e Chutes')
+plt.xlabel('Quantidade de Passes Trocados')
+plt.ylabel('Quantidade de Chutes (Finalizações)')
+plt.show()
